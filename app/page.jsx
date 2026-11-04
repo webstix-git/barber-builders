@@ -43,7 +43,7 @@ export default function HomePage() {
             </div>
             <div className="service-grid service-grid--4">
               <article className="service-tile">
-                <div className="service-tile-media"><img src="/images/exterior-ranch-garage.jpg" alt="Custom ranch home with attached garage" loading="lazy" /></div>
+                <div className="service-tile-media"><img src="/images/exterior-elevated-deck.jpg" alt="Custom home with elevated deck, glass railings, and outdoor living space" loading="lazy" /></div>
                 <div className="service-tile-body">
                   <h3>Custom Homes</h3>
                   <p>Your vision, designed and built from scratch around the way you live.</p>
@@ -259,11 +259,11 @@ export default function HomePage() {
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></svg>Western Wisconsin</li>
               </ul>
               <div className="btn-row">
-                <a className="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=4319+Jeffers+Road+Suite+103+Eau+Claire+WI+54703" target="_blank" rel="noopener">Get Directions</a>
+                <Link className="btn btn--outline" href="/contact">Get in Touch</Link>
               </div>
             </div>
             <div className="map-wrap">
-              <iframe title="Map to Barber Builders, 4319 Jeffers Road, Eau Claire, WI" src="https://maps.google.com/maps?q=4319%20Jeffers%20Road%20Suite%20103%2C%20Eau%20Claire%2C%20WI%2054703&amp;z=11&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
+              <iframe title="Map of Eau Claire and the Chippewa Valley service area" src="https://maps.google.com/maps?q=Eau%20Claire%2C%20WI&amp;z=10&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
             </div>
           </div>
         </section>

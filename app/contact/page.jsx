@@ -101,13 +101,6 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-                  <div>
-                    <span className="contact-label">Office</span>{" "}
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=4319+Jeffers+Road+Suite+103+Eau+Claire+WI+54703" target="_blank" rel="noopener">4319 Jeffers Road<br />Suite 103<br />Eau Claire, WI 54703<span className="visually-hidden"> (opens Google Maps in a new tab)</span></a>
-                  </div>
-                </li>
-                <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
                   <div>
                     <span className="contact-label">Email</span>{" "}
@@ -129,7 +122,7 @@ export default function ContactPage() {
                 </a>
               </div>
               <div className="contact-map">
-                <iframe title="Map to Barber Builders, 4319 Jeffers Road, Eau Claire, WI" src="https://maps.google.com/maps?q=4319%20Jeffers%20Road%20Suite%20103%2C%20Eau%20Claire%2C%20WI%2054703&amp;z=14&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
+                <iframe title="Map of Eau Claire and the Chippewa Valley service area" src="https://maps.google.com/maps?q=Eau%20Claire%2C%20WI&amp;z=10&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
               </div>
             </aside>
           </div>
