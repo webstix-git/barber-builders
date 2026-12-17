@@ -17,7 +17,7 @@ export default function AboutPage() {
           <div className="container page-hero-body">
             <span className="eyebrow">Our Story</span>
             <h1>About Us</h1>
-            <p>We're a local Eau Claire builder who believes the best homes are made with care, creativity, and a whole lot of heart.</p>
+            <p className="about-hero-lead">We're a local Eau Claire builder who believes{' '}<br className="about-hero-break" />the best homes are made with care, creativity, and a whole lot of heart.</p>
           </div>
         </section>
 

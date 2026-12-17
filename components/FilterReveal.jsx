@@ -7,13 +7,14 @@ export default function FilterReveal() {
     const bar = document.querySelector('.filter-bar');
     if (!bar) return undefined;
 
-    const content = bar.nextElementSibling;
+    const sticky = bar.closest('.filter-bar-wrap') || bar;
+    const content = sticky.nextElementSibling;
     const inputs = document.querySelectorAll('.filter-input');
-    const gap = parseFloat(getComputedStyle(bar).marginBottom);
+    const gap = parseFloat(getComputedStyle(sticky).marginBottom);
 
     // A shorter filtered list can leave the reader below it, so bring its top back under the bar.
     const revealContent = () => {
-      const offset = content.getBoundingClientRect().top - (bar.getBoundingClientRect().bottom + gap);
+      const offset = content.getBoundingClientRect().top - (sticky.getBoundingClientRect().bottom + gap);
       if (offset < 0) window.scrollBy({ top: offset });
     };
 

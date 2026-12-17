@@ -22,34 +22,14 @@ export default function ContactFormBehavior() {
       if (option) projectSelect.value = option.value;
     }
 
-    const messageFor = (field) => {
-      if (field.validity.typeMismatch) return 'Please enter a valid email address.';
-      return field.dataset.error;
-    };
-
-    const errorFor = (field) => {
-      const id = `${field.id}-error`;
-      let error = document.getElementById(id);
-      if (!error) {
-        error = document.createElement('p');
-        error.className = 'form-error';
-        error.id = id;
-        field.closest('.form-field').append(error);
-      }
-      return error;
-    };
-
     const check = (field) => {
       const valid = field.checkValidity();
-      const error = errorFor(field);
-      error.textContent = valid ? '' : messageFor(field);
-      error.hidden = valid;
       if (valid) {
         field.removeAttribute('aria-invalid');
         field.removeAttribute('aria-describedby');
       } else {
         field.setAttribute('aria-invalid', 'true');
-        field.setAttribute('aria-describedby', error.id);
+        if (alertBox.id) field.setAttribute('aria-describedby', alertBox.id);
       }
       return valid;
     };
@@ -59,10 +39,7 @@ export default function ContactFormBehavior() {
         alertBox.hidden = true;
         return;
       }
-      const empty = fields.every((field) => !field.value.trim());
-      const message = empty
-        ? 'Please fill out the form before sending. Fields marked with an asterisk (*) are required.'
-        : `Please complete the ${invalid.length === 1 ? 'highlighted field' : `${invalid.length} highlighted fields`} below before sending.`;
+      const message = 'Please fill: Name, Email, Phone number, Project Type and About Your Project.';
       // Rewriting identical text would make screen readers re-announce the alert on every keystroke.
       if (alertBox.textContent !== message) alertBox.textContent = message;
       alertBox.hidden = false;

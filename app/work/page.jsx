@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import LightboxKeys from '../../components/LightboxKeys';
 import FilterReveal from '../../components/FilterReveal';
+import FilterBarArrows from '../../components/FilterBarArrows';
 
 export const metadata = {
   title: "See Our Work | Project Gallery | Barber Builders",
@@ -41,14 +42,16 @@ export default function WorkPage() {
             <input className="filter-input" type="radio" name="filter" id="f-outdoor" />{" "}
             <input className="filter-input" type="radio" name="filter" id="f-construction" />
 
-            <div className="filter-bar" role="group" aria-label="Filter projects">
-              <label htmlFor="f-all">All Projects</label>{" "}
-              <label htmlFor="f-exterior">Exteriors</label>{" "}
-              <label htmlFor="f-interior">Interiors</label>{" "}
-              <label htmlFor="f-kitchen">Kitchens &amp; Baths</label>{" "}
-              <label htmlFor="f-outdoor">Porches &amp; Decks</label>{" "}
-              <label htmlFor="f-construction">Under Construction</label>
-            </div>
+            <FilterBarArrows>
+              <div className="filter-bar" role="group" aria-label="Filter projects">
+                <label htmlFor="f-all">All Projects</label>{" "}
+                <label htmlFor="f-exterior">Exteriors</label>{" "}
+                <label htmlFor="f-interior">Interiors</label>{" "}
+                <label htmlFor="f-kitchen">Kitchens &amp; Baths</label>{" "}
+                <label htmlFor="f-outdoor">Porches &amp; Decks</label>{" "}
+                <label htmlFor="f-construction">Under Construction</label>
+              </div>
+            </FilterBarArrows>
 
             <div className="gallery">
               <a className="gallery-item cat-exterior cat-outdoor" id="thumb-1" href="#photo-1" aria-label="Open photo: Custom home with an elevated composite deck and lantern posts">{" "}

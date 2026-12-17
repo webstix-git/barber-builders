@@ -34,28 +34,28 @@ export default function ContactPage() {
         <section className="section contact-section">
           <div className="container contact-grid">
             <div className="form-card">
-              <h2>Tell us about your project</h2>
+              <h2>Tell Us About Your Project</h2>
               <p>Fill out the form and we'll reach out to talk through your ideas, timeline, and next steps.</p>
               <p className="form-required">Fields marked with an asterisk (<span className="req">*</span>) are required.</p>
 
               <form className="contact-form" action="mailto:barberbuilders@icloud.com?subject=Project%20inquiry%20from%20website" method="post" encType="text/plain">
-                <div className="form-alert" role="alert" hidden></div>
+                <div className="form-alert" id="form-alert" role="alert" hidden></div>
                 <div className="form-grid">
                   <div className="form-field">
-                    <label htmlFor="name">Full name <span className="req">*</span></label>{" "}
-                    <input id="name" name="Name" type="text" autoComplete="name" required data-error="Please enter your full name." />
+                    <label htmlFor="name">Full Name <span className="req">*</span></label>{" "}
+                    <input id="name" name="Name" type="text" autoComplete="name" required />
                   </div>
                   <div className="form-field">
                     <label htmlFor="email">Email <span className="req">*</span></label>{" "}
-                    <input id="email" name="Email" type="email" autoComplete="email" required data-error="Please enter your email address." />
+                    <input id="email" name="Email" type="email" autoComplete="email" required />
                   </div>
                   <div className="form-field">
-                    <label htmlFor="phone">Phone</label>{" "}
-                    <input id="phone" name="Phone" type="tel" autoComplete="tel" />
+                    <label htmlFor="phone">Phone Number <span className="req">*</span></label>{" "}
+                    <input id="phone" name="Phone number" type="tel" autoComplete="tel" required />
                   </div>
                   <div className="form-field">
-                    <label htmlFor="project">Project type <span className="req">*</span></label>{" "}
-                    <select id="project" name="Project type" required data-error="Please choose a project type.">
+                    <label htmlFor="project">Project Type <span className="req">*</span></label>{" "}
+                    <select id="project" name="Project type" required>
                       <option value="">Select a project type</option>
                       <option>Custom Home</option>
                       <option>Addition</option>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                     </select>
                   </div>
                   <div className="form-field form-field--full">
-                    <label htmlFor="timeline">Ideal timeline</label>{" "}
+                    <label htmlFor="timeline">Ideal Timeline</label>{" "}
                     <select id="timeline" name="Timeline">
                       <option value="">Select a timeline</option>
                       <option>As soon as possible</option>
@@ -80,8 +80,8 @@ export default function ContactPage() {
                     </select>
                   </div>
                   <div className="form-field form-field--full">
-                    <label htmlFor="message">About your project <span className="req">*</span></label>{" "}
-                    <textarea id="message" name="Message" required data-error="Please tell us a little about your project."></textarea>
+                    <label htmlFor="message">About Your Project <span className="req">*</span></label>{" "}
+                    <textarea id="message" name="Message" required></textarea>
                   </div>
                 </div>
                 <div className="form-foot">
@@ -91,7 +91,7 @@ export default function ContactPage() {
             </div>
 
             <aside className="contact-card" aria-label="Contact details">
-              <h2>Contact information</h2>
+              <h2>Contact Information</h2>
               <ul className="contact-list">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>

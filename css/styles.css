@@ -175,6 +175,13 @@ figure {
   padding: var(--section-y) 0;
 }
 
+#what-we-build,
+#featured-work,
+#reviews,
+#start-your-project {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 .section--slim {
   padding: 3.5rem 0;
 }
@@ -534,6 +541,10 @@ figure {
   list-style: none;
 }
 
+.nav-dropdown-toggle {
+  display: none;
+}
+
 @media (min-width: 961px) {
   .has-dropdown {
     position: relative;
@@ -614,6 +625,10 @@ figure {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius);
   cursor: pointer;
+}
+
+.nav-overlay {
+  display: none;
 }
 
 .nav-toggle-input:focus-visible + .nav-toggle {
@@ -816,6 +831,10 @@ figure {
 
 .page-hero-body p {
   max-width: 740px;
+}
+
+.about-hero-break {
+  display: none;
 }
 
 .breadcrumb-bar {
@@ -1609,27 +1628,49 @@ figure {
   color: var(--ink);
 }
 
-#f-all:checked ~ .filter-bar [for="f-all"],
-#f-exterior:checked ~ .filter-bar [for="f-exterior"],
-#f-interior:checked ~ .filter-bar [for="f-interior"],
-#f-kitchen:checked ~ .filter-bar [for="f-kitchen"],
-#f-outdoor:checked ~ .filter-bar [for="f-outdoor"],
-#f-construction:checked ~ .filter-bar [for="f-construction"],
+#f-all:checked ~ .filter-bar-wrap [for="f-all"],
+#f-exterior:checked ~ .filter-bar-wrap [for="f-exterior"],
+#f-interior:checked ~ .filter-bar-wrap [for="f-interior"],
+#f-kitchen:checked ~ .filter-bar-wrap [for="f-kitchen"],
+#f-outdoor:checked ~ .filter-bar-wrap [for="f-outdoor"],
+#f-construction:checked ~ .filter-bar-wrap [for="f-construction"],
 .filter-bar a[aria-current] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--white);
 }
 
-#f-all:focus-visible ~ .filter-bar [for="f-all"],
-#f-exterior:focus-visible ~ .filter-bar [for="f-exterior"],
-#f-interior:focus-visible ~ .filter-bar [for="f-interior"],
-#f-kitchen:focus-visible ~ .filter-bar [for="f-kitchen"],
-#f-outdoor:focus-visible ~ .filter-bar [for="f-outdoor"],
-#f-construction:focus-visible ~ .filter-bar [for="f-construction"],
+#f-all:focus-visible ~ .filter-bar-wrap [for="f-all"],
+#f-exterior:focus-visible ~ .filter-bar-wrap [for="f-exterior"],
+#f-interior:focus-visible ~ .filter-bar-wrap [for="f-interior"],
+#f-kitchen:focus-visible ~ .filter-bar-wrap [for="f-kitchen"],
+#f-outdoor:focus-visible ~ .filter-bar-wrap [for="f-outdoor"],
+#f-construction:focus-visible ~ .filter-bar-wrap [for="f-construction"],
 .filter-bar a:focus-visible {
   outline: 3px solid var(--gold-deep);
   outline-offset: 3px;
+}
+
+.filter-bar-wrap {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  margin-bottom: 2rem;
+  border-image: linear-gradient(var(--filter-bg, var(--light)) 0 0) fill 0 / 0 / 0 100vmax;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.08));
+}
+
+.filter-bar-wrap .filter-bar {
+  position: relative;
+  top: auto;
+  z-index: auto;
+  margin-bottom: 0;
+  border-image: none;
+  filter: none;
+}
+
+.filter-bar-arrow {
+  display: none;
 }
 
 #f-exterior:checked ~ .gallery .gallery-item:not(.cat-exterior),
@@ -1975,7 +2016,7 @@ figure {
 
 .form-foot {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 2rem;
 }
 
@@ -2146,7 +2187,7 @@ figure {
 
 .index-list {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.6rem 2rem;
   margin: 0 0 1.5rem;
 }
@@ -2158,6 +2199,23 @@ figure {
 
 .index-list dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .index-list {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .index-list dt {
+    margin-top: 0.75rem;
+  }
+
+  .index-list dt:first-child {
+    margin-top: 0;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -2421,29 +2479,64 @@ figure {
     gap: 2rem;
   }
 
+  .site-header .logo,
+  .nav-toggle {
+    position: relative;
+    z-index: 3;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
 
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease), visibility 0s linear 0.3s;
+  }
+
+  .nav-toggle-input:checked ~ .nav-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
   .main-nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: fixed;
+    top: 0;
     right: 0;
-    display: none;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 1.5rem;
-    max-height: calc(100vh - var(--header-h));
-    padding: 0.5rem 1.5rem 1.5rem;
+    width: min(22rem, 86vw);
+    padding: calc(var(--header-h) + 0.75rem) 1.5rem 1.75rem;
     overflow-y: auto;
     background: var(--black);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: -16px 0 32px rgba(0, 0, 0, 0.3);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
   }
 
   .nav-toggle-input:checked ~ .main-nav {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  body:has(.nav-toggle-input:checked) {
+    overflow: hidden;
   }
 
   .main-nav .btn {
@@ -2468,19 +2561,67 @@ figure {
     border-bottom-color: rgba(255, 255, 255, 0.1);
   }
 
-  /* In the mobile menu the service links show as an indented list under Services. */
+  /* In the hamburger menu the service links open from a dropdown under Services. */
+  .nav-list .has-dropdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
   .nav-list .has-dropdown > a {
-    padding-bottom: 0.5rem;
+    flex: 1;
+    padding-bottom: 1rem;
     border-bottom-color: transparent;
   }
 
-  .nav-caret {
+  .nav-list .has-dropdown > a .nav-caret {
     display: none;
   }
 
+  .nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -0.5rem;
+    padding: 0;
+    color: var(--white);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .nav-dropdown-toggle:hover,
+  .has-dropdown.is-open .nav-dropdown-toggle {
+    color: var(--gold);
+  }
+
+  .nav-dropdown-toggle:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .nav-dropdown-toggle .nav-caret {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .has-dropdown.is-open .nav-dropdown-toggle .nav-caret {
+    transform: rotate(180deg);
+  }
+
   .nav-dropdown {
+    display: none;
+    width: 100%;
     padding-bottom: 0.6rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 0;
+  }
+
+  .has-dropdown.is-open .nav-dropdown {
+    display: block;
   }
 
   .nav-list .nav-dropdown a {
@@ -2561,6 +2702,12 @@ figure {
 
   .footer-legal-links li:first-child::before {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .about-hero-break {
+    display: block;
   }
 }
 
@@ -2705,6 +2852,58 @@ figure {
 
   .filter-bar::-webkit-scrollbar {
     display: none;
+  }
+
+  .filter-bar-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding-block: 0.9rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.24));
+  }
+
+  .filter-bar-wrap .filter-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-block: 0;
+  }
+
+  .filter-bar-arrow {
+    display: inline-flex;
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    padding: 0;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+  }
+
+  .filter-bar-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .filter-bar-arrow:hover:not(:disabled),
+  .filter-bar-arrow:focus-visible {
+    border-color: var(--ink);
+  }
+
+  .filter-bar-arrow:focus-visible {
+    outline: 3px solid var(--gold-deep);
+    outline-offset: 3px;
+  }
+
+  .filter-bar-arrow:disabled {
+    opacity: 0.55;
+    box-shadow: none;
+    cursor: default;
   }
 
   .gallery {

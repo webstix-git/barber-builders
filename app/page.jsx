@@ -34,7 +34,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section" id="what-we-build">
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">What We Build</span>
@@ -163,7 +163,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section" id="featured-work">
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">Featured Work</span>
@@ -211,7 +211,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section section--light">
+        <section className="section section--light" id="reviews">
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">Client Reviews</span>
@@ -268,7 +268,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="cta-band">
+        <section className="cta-band" id="start-your-project">
           <img src="/images/screen-porch-lounge.jpg" alt="" loading="lazy" />
           <div className="container">
             <div>

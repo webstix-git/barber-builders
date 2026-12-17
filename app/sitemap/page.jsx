@@ -2,14 +2,14 @@ import Link from 'next/link';
 
 export const metadata = {
   title: "Site Map | Barber Builders",
-  description: "A complete list of pages on the Barber Builders website, including services, project gallery, and policies.",
+  description: "A complete list of pages on the Barber Builders website, including services and the project gallery.",
 };
 
 export default function SitemapPage() {
   return (
     <>
       <meta property="og:title" content="Site Map | Barber Builders" />
-      <meta property="og:description" content="A complete list of pages on the Barber Builders website, including services, project gallery, and policies." />
+      <meta property="og:description" content="A complete list of pages on the Barber Builders website, including services and the project gallery." />
       <meta property="og:image" content="images/exterior-ranch-front.jpg" />
       <main id="main">
         <section className="page-hero page-hero--simple">
@@ -41,13 +41,6 @@ export default function SitemapPage() {
                 <li><Link href="/services#baths">Bathrooms</Link></li>
                 <li><Link href="/services#screen-porches">Screen Porches</Link></li>
                 <li><Link href="/services#decks">Decks</Link></li>
-              </ul>
-
-              <h2>Policies and resources</h2>
-              <ul className="link-list">
-                <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-                <li><Link href="/ai-policy">AI Policy</Link></li>
-                <li><Link href="/ai-readiness">AI Readiness Service Index</Link></li>
               </ul>
             </div>
             <div className="btn-row">
