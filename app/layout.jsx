@@ -26,6 +26,12 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
           }}
         />
+        <script
+          defer
+          data-site="7b3ccdad8a3f480b"
+          data-endpoint="https://c--35090d08-71c8-4bb1-86cf-86e94c6a308a-prod.lovable.cloud/functions/v1/track-event"
+          src="https://midwestfamilyportal.com/track.js"
+        ></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
