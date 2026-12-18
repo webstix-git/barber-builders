@@ -75,12 +75,26 @@ export default function ContactFormBehavior() {
       alertBox.hidden = false;
     };
 
+    const getFieldLabel = (field) => {
+      const label = form.querySelector(`label[for="${field.id}"]`);
+      if (label) {
+        return label.textContent.replace(/\*/g, '').trim();
+      }
+      return field.name || field.id;
+    };
+
+    const formatList = (items) => {
+      if (items.length === 1) return items[0];
+      return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+    };
+
     const showAlert = (invalid) => {
       if (!invalid.length) {
         alertBox.hidden = true;
         return;
       }
-      showMessage('Please fill: Name, Email, Phone number, Project Type and About Your Project.');
+      const names = invalid.map(getFieldLabel);
+      showMessage(`Please fill: ${formatList(names)}.`);
     };
 
     const onSubmit = async (event) => {

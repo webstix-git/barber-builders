@@ -44,7 +44,7 @@ export default function ContactPage() {
                 <div className="form-alert" id="form-alert" role="alert" hidden></div>
                 <div className="form-grid">
                   <div className="form-field">
-                    <label htmlFor="name">Full Name <span className="req">*</span></label>{" "}
+                    <label htmlFor="name">Name <span className="req">*</span></label>{" "}
                     <input id="name" name="Name" type="text" autoComplete="name" required />
                   </div>
                   <div className="form-field">
