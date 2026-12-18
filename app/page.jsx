@@ -2,13 +2,18 @@ import Link from 'next/link';
 import LightboxKeys from '../components/LightboxKeys';
 import { pageMetadata } from '../lib/seo';
 
-export const metadata = pageMetadata({
-  title: "Barber Builders | Custom Home Builder in Eau Claire, WI",
-  description: "Custom home builder in Eau Claire, WI since 2014. Custom homes, additions, remodels, kitchens, baths, screen porches, and decks across the Chippewa Valley.",
-  path: '/',
-  image: '/images/great-room-fireplace.jpg',
-  imageAlt: 'Custom great room with a stacked-stone fireplace and timber ceiling beams',
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "Barber Builders | Custom Home Builder in Eau Claire, WI",
+    description: "Custom home builder in Eau Claire, WI since 2014. Custom homes, additions, remodels, kitchens, baths, screen porches, and decks across the Chippewa Valley.",
+    path: '/',
+    image: '/images/great-room-fireplace.jpg',
+    imageAlt: 'Custom great room with a stacked-stone fireplace and timber ceiling beams',
+  }),
+  verification: {
+    google: 'I1GaMCIV8XE5-wxGXE63c-FqckhroCSyNv7bdToPe8w',
+  },
+};
 
 export default function HomePage() {
   return (
