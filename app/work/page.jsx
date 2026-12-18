@@ -2,18 +2,20 @@ import Link from 'next/link';
 import LightboxKeys from '../../components/LightboxKeys';
 import FilterReveal from '../../components/FilterReveal';
 import FilterBarArrows from '../../components/FilterBarArrows';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
-  title: "See Our Work | Project Gallery | Barber Builders",
-  description: "Browse custom homes, kitchens, screen porches, decks, and projects under construction by Barber Builders in Eau Claire and the Chippewa Valley.",
-};
+export const metadata = pageMetadata({
+  title: "Our Work | Custom Home & Remodel Gallery | Barber Builders",
+  description: "Browse custom homes, kitchens, baths, screen porches, decks, and Parade of Homes projects built by Barber Builders in Eau Claire and the Chippewa Valley.",
+  path: '/work',
+  image: '/images/exterior-rear-deck.jpg',
+  imageAlt: 'Custom home with an elevated composite deck and lantern posts',
+});
 
 export default function WorkPage() {
   return (
     <>
-      <meta property="og:title" content="See Our Work | Barber Builders" />
-      <meta property="og:description" content="A gallery of custom homes, remodels, porches, and decks built across the Chippewa Valley." />
-      <meta property="og:image" content="images/exterior-rear-deck.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'See Our Work', path: '/work' }])} />
       <main id="main">
         <section className="page-hero page-hero--inner">
           <img src="/images/exterior-rear-deck.jpg" alt="" fetchPriority="high" />
@@ -267,7 +269,7 @@ export default function WorkPage() {
           <div className="container">
             <div>
               <h2>Picture your project here.</h2>
-              <p>Reach out to start planning, or follow along on Facebook for our latest builds.</p>
+              <p>Reach out to start planning, <Link href="/services">explore our services</Link>, or follow along on Facebook for our latest builds.</p>
             </div>
             <div className="btn-row">
               <Link className="btn btn--primary" href="/contact">Start Your Project</Link>{" "}

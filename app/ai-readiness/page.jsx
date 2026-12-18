@@ -1,46 +1,29 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd, SITE_URL, BUSINESS_ID, WEBSITE_ID } from '../../lib/seo';
 
-const structuredData = `  {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Barber Builders Inc.",
-    "description": "Custom home builder in Eau Claire, WI building custom homes, additions, remodels, kitchens, bathrooms, screen porches, and decks across the Chippewa Valley.",
-    "foundingDate": "2014",
-    "telephone": "+1-715-828-7780",
-    "email": "barberbuilders@icloud.com",
-    "areaServed": ["Eau Claire, WI", "Chippewa Valley, WI", "Western Wisconsin"],
-    "sameAs": ["https://www.facebook.com/profile.php?id=100063575473506"],
-    "memberOf": {
-      "@type": "Organization",
-      "name": "Chippewa Valley Home Builders Association"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Building services",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Homes" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Additions" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Remodels" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kitchens" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bathrooms" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Screen Porches" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Decks" } }
-      ]
-    }
-  }`;
-
-export const metadata = {
+export const metadata = pageMetadata({
   title: "AI Readiness Service Index | Barber Builders",
   description: "A structured summary of Barber Builders: business details, services, service area, and how to start a project in Eau Claire and the Chippewa Valley.",
+  path: '/ai-readiness',
+  image: '/images/window-wall.jpg',
+});
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}/ai-readiness`,
+  url: `${SITE_URL}/ai-readiness`,
+  name: 'AI Readiness Service Index',
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': BUSINESS_ID },
+  mainEntity: { '@id': BUSINESS_ID },
 };
 
 export default function AiReadinessPage() {
   return (
     <>
-      <meta property="og:title" content="AI Readiness Service Index | Barber Builders" />
-      <meta property="og:description" content="A structured summary of Barber Builders: business details, services, service area, and how to start a project in Eau Claire and the Chippewa Valley." />
-      <meta property="og:image" content="images/window-wall.jpg" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'AI Readiness Service Index', path: '/ai-readiness' }])} />
+      <JsonLd data={pageJsonLd} />
       <main id="main">
         <section className="page-hero page-hero--simple">
           <img src="/images/window-wall.jpg" alt="" fetchPriority="high" />

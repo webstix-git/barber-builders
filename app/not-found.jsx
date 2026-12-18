@@ -3,7 +3,7 @@ import Link from 'next/link';
 export const metadata = {
   title: "Page Not Found | Barber Builders",
   description: "The page you requested is unavailable or may have moved. Browse Barber Builders pages to continue.",
-  robots: "noindex",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

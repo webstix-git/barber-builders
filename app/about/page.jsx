@@ -1,16 +1,18 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About Us | Barber Builders, Eau Claire Custom Home Builder",
   description: "Meet Barber Builders, a heart-centered custom home builder serving Eau Claire and the Chippewa Valley since 2014. Learn our story and building philosophy.",
-};
+  path: '/about',
+  image: '/images/framing-gable.jpg',
+  imageAlt: 'Timber gable framing on a Barber Builders project',
+});
 
 export default function AboutPage() {
   return (
     <>
-      <meta property="og:title" content="About Barber Builders" />
-      <meta property="og:description" content="Heart-centered custom home building in the Chippewa Valley since 2014." />
-      <meta property="og:image" content="images/framing-gable.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about' }])} />
       <main id="main">
         <section className="page-hero page-hero--inner">
           <img src="/images/framing-vaulted.jpg" alt="" fetchPriority="high" />

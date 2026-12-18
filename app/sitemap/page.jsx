@@ -1,16 +1,17 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Site Map | Barber Builders",
-  description: "A complete list of pages on the Barber Builders website, including services and the project gallery.",
-};
+  description: "A complete list of pages on the Barber Builders website, including custom home, addition, remodel, kitchen, bath, porch, and deck services.",
+  path: '/sitemap',
+  image: '/images/exterior-ranch-front.jpg',
+});
 
 export default function SitemapPage() {
   return (
     <>
-      <meta property="og:title" content="Site Map | Barber Builders" />
-      <meta property="og:description" content="A complete list of pages on the Barber Builders website, including services and the project gallery." />
-      <meta property="og:image" content="images/exterior-ranch-front.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Site Map', path: '/sitemap' }])} />
       <main id="main">
         <section className="page-hero page-hero--simple">
           <img src="/images/exterior-ranch-front.jpg" alt="" fetchPriority="high" />

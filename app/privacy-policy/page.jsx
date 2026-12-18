@@ -1,16 +1,17 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy | Barber Builders",
-  description: "How Barber Builders collects, uses, and protects the information you share with us through our website.",
-};
+  description: "How Barber Builders collects, uses, and protects the information you share with us through our website, contact form, phone, and email.",
+  path: '/privacy-policy',
+  image: '/images/porch-ceiling.jpg',
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <meta property="og:title" content="Privacy Policy | Barber Builders" />
-      <meta property="og:description" content="How Barber Builders collects, uses, and protects the information you share with us through our website." />
-      <meta property="og:image" content="images/porch-ceiling.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }])} />
       <main id="main">
         <section className="page-hero page-hero--simple">
           <img src="/images/porch-ceiling.jpg" alt="" fetchPriority="high" />

@@ -1,16 +1,18 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
-  title: "Testimonials | What Our Clients Say | Barber Builders",
-  description: "Read reviews from Barber Builders clients across Eau Claire and the Chippewa Valley about our custom homes, decks, and craftsmanship.",
-};
+export const metadata = pageMetadata({
+  title: "Testimonials | Client Reviews | Barber Builders",
+  description: "Read reviews from Barber Builders clients across Eau Claire and the Chippewa Valley about our custom homes, additions, decks, and craftsmanship.",
+  path: '/testimonials',
+  image: '/images/exterior-patio-garden.jpg',
+  imageAlt: 'Finished custom home with an elevated deck and landscaped garden',
+});
 
 export default function TestimonialsPage() {
   return (
     <>
-      <meta property="og:title" content="Testimonials | Barber Builders" />
-      <meta property="og:description" content="What homeowners in the Chippewa Valley say about building with Barber Builders." />
-      <meta property="og:image" content="images/exterior-patio-garden.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Testimonials', path: '/testimonials' }])} />
       <main id="main">
         <section className="page-hero page-hero--inner">
           <img src="/images/exterior-patio-garden.jpg" alt="" fetchPriority="high" />
@@ -75,7 +77,7 @@ export default function TestimonialsPage() {
           <div className="container">
             <div>
               <h2>Ready to become our next success story?</h2>
-              <p>Let's talk about your project and how we can bring it to life.</p>
+              <p>Let's talk about your project and how we can bring it to life, or <Link href="/work">browse our recent work</Link> first.</p>
             </div>
             <div className="btn-row">
               <Link className="btn btn--primary" href="/contact">Start Your Project</Link>{" "}

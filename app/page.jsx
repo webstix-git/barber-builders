@@ -1,18 +1,18 @@
 import Link from 'next/link';
 import LightboxKeys from '../components/LightboxKeys';
+import { pageMetadata } from '../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Barber Builders | Custom Home Builder in Eau Claire, WI",
-  description: "Barber Builders is a custom home builder in Eau Claire, WI. For 12 years we've built custom homes, additions, remodels, kitchens, baths, screen porches, and decks across the Chippewa Valley.",
-};
+  description: "Custom home builder in Eau Claire, WI since 2014. Custom homes, additions, remodels, kitchens, baths, screen porches, and decks across the Chippewa Valley.",
+  path: '/',
+  image: '/images/great-room-fireplace.jpg',
+  imageAlt: 'Custom great room with a stacked-stone fireplace and timber ceiling beams',
+});
 
 export default function HomePage() {
   return (
     <>
-      <meta property="og:type" content="website" />
-      <meta property="og:title" content="Barber Builders | Custom Home Builder in Eau Claire, WI" />
-      <meta property="og:description" content="Built around your vision. Custom homes, additions, and renovations crafted with care in the Chippewa Valley." />
-      <meta property="og:image" content="images/great-room-fireplace.jpg" />
       <main id="main">
         <section className="hero">
           <img src="/images/great-room-fireplace.jpg" alt="Custom great room with a stacked-stone fireplace, timber ceiling beams, and hardwood floors" fetchPriority="high" />

@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import { pageMetadata } from '../../lib/seo';
 
-export const metadata = {
-  title: "Thank You | Contact | Barber Builders",
+export const metadata = pageMetadata({
+  title: "Thank You | Barber Builders",
   description: "Thanks for contacting Barber Builders. We've received your request and will get in touch with you shortly.",
-  robots: "noindex",
-};
+  path: '/thank-you',
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   return (
@@ -13,7 +15,7 @@ export default function ThankYouPage() {
         <section className="page-hero page-hero--inner">
           <img src="/images/exterior-ranch-garage.jpg" alt="" fetchPriority="high" />
           <div className="container page-hero-body">
-            <h1>Contact - Thank You</h1>
+            <h1>Thank You</h1>
           </div>
         </section>
 

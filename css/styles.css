@@ -24,8 +24,8 @@
   --container: 1280px;
   --radius: 8px;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-  --header-h: 80px;
-  --header-h-top: 120px;
+  --header-h: 112px;
+  --header-h-top: 176px;
   --section-y: clamp(4.5rem, 8vw, 7rem);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -168,7 +168,13 @@ figure {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0;
+}
+
+@media (max-width: 1279px) {
+  .container {
+    padding: 0 1.5rem;
+  }
 }
 
 .section {
@@ -330,13 +336,13 @@ figure {
 @property --hdr-h {
   syntax: "<length>";
   inherits: true;
-  initial-value: 80px;
+  initial-value: 112px;
 }
 
 @property --hdr-logo {
   syntax: "<length>";
   inherits: true;
-  initial-value: 44px;
+  initial-value: 92px;
 }
 
 @property --hdr-name {
@@ -411,8 +417,8 @@ figure {
 
   @keyframes header-compact {
     from {
-      --hdr-h: 120px;
-      --hdr-logo: 72px;
+      --hdr-h: 176px;
+      --hdr-logo: 148px;
       --hdr-name: 27px;
       --hdr-tag: 12.5px;
       --hdr-nav: 17.6px;
@@ -425,9 +431,10 @@ figure {
 /* Equal outer columns keep the menu centered on the page, not between logo and button. */
 .site-header .container {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1.2fr auto 0.8fr;
   align-items: center;
   min-height: var(--hdr-h);
+  padding-block: 0.75rem 0.5rem;
   column-gap: 2.5rem;
 }
 
@@ -451,8 +458,9 @@ figure {
 }
 
 .logo-mark {
-  width: 44px;
-  height: 44px;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
 }
 
 .site-header .logo-mark {
@@ -1406,6 +1414,16 @@ figure {
   margin: 0;
   font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.85);
+}
+
+.cta-band p a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cta-band p a:hover {
+  color: var(--white);
 }
 
 /* ---------- About ---------- */
@@ -2460,13 +2478,13 @@ figure {
 
 @media (max-width: 960px) {
   :root {
-    --header-h: 72px;
-    --header-h-top: 72px;
+    --header-h: 96px;
+    --header-h-top: 96px;
   }
 
   .site-header {
     animation-name: header-solid;
-    --hdr-h: 72px;
+    --hdr-h: 96px;
   }
 
   .site-header:has(.nav-toggle-input:checked) {
@@ -2720,8 +2738,8 @@ figure {
   }
 
   .logo-mark {
-    width: 38px;
-    height: 38px;
+    width: 80px;
+    height: 80px;
   }
 
   .logo-name {
@@ -2729,7 +2747,7 @@ figure {
   }
 
   .site-header {
-    --hdr-logo: 38px;
+    --hdr-logo: 80px;
     --hdr-name: 18.4px;
   }
 

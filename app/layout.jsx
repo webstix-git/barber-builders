@@ -2,10 +2,14 @@ import '../css/styles.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ScrollToTop from '../components/ScrollToTop';
+import { SITE_URL, SITE_NAME, businessJsonLd, JsonLd } from '../lib/seo';
 
 export const metadata = {
-  icons: {
-    icon: { url: '/images/favicon.svg', type: 'image/svg+xml' },
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true },
+  appleWebApp: {
+    title: 'Barber Builders',
   },
 };
 
@@ -19,6 +23,7 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <JsonLd data={businessJsonLd} />
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />
         {children}

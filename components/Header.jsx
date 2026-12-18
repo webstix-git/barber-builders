@@ -32,7 +32,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container">
         <Link className="logo" href="/" aria-label="Barber Builders home">{" "}
-          <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#111111" /><path d="M12 34 32 16l20 18" fill="none" stroke="#baab5d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><path d="M19 31v17h26V31" fill="none" stroke="#ffffff" strokeWidth="4" strokeLinejoin="round" /><path d="M28 48V38h8v10" fill="none" stroke="#ffffff" strokeWidth="4" strokeLinejoin="round" /></svg>{" "}
+          <img className="logo-mark" src="/images/logo.png" alt="" width="401" height="470" />{" "}
           <span className="logo-text"><span className="logo-name">Barber Builders</span><span className="logo-tag">Custom Homes</span></span>{" "}
         </Link>{" "}
         <input className="nav-toggle-input" type="checkbox" id="nav-toggle" ref={menuToggle} />{" "}

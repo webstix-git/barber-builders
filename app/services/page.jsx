@@ -1,17 +1,34 @@
 import Link from 'next/link';
 import SectionNav from '../../components/SectionNav';
+import { pageMetadata, breadcrumbJsonLd, JsonLd, SERVICES, SITE_URL, BUSINESS_ID } from '../../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Services | Custom Homes, Additions & Remodels | Barber Builders",
   description: "Barber Builders offers custom homes, additions, remodels, kitchens, baths, screen porches, and decks in Eau Claire and the Chippewa Valley, WI.",
+  path: '/services',
+  image: '/images/kitchen-island.jpg',
+  imageAlt: 'Custom kitchen with a granite island and pendant lights',
+});
+
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': SERVICES.map((s) => ({
+    '@type': 'Service',
+    '@id': `${SITE_URL}/services#${s.anchor}`,
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url: `${SITE_URL}/services#${s.anchor}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: ['Eau Claire, WI', 'Chippewa Valley, WI', 'Western Wisconsin'],
+  })),
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <meta property="og:title" content="Services | Barber Builders" />
-      <meta property="og:description" content="Custom homes, additions, remodels, kitchens, baths, screen porches, and decks in the Chippewa Valley." />
-      <meta property="og:image" content="images/kitchen-island.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />
+      <JsonLd data={servicesJsonLd} />
       <main id="main">
         <section className="page-hero page-hero--inner">
           <img src="/images/kitchen-island.jpg" alt="" fetchPriority="high" />
@@ -116,6 +133,7 @@ export default function ServicesPage() {
                 <div>
                   <span className="eyebrow">Kitchens &amp; Baths</span>
                   <h2>The rooms you use most, done right</h2>
+                  <h3 className="service-anchor">Kitchens</h3>
                   <p>We know a thing or two about cooking, and about kitchens that make it a joy. We design kitchens around how you actually use them, with smart layouts, quality cabinetry, durable countertops, and good lighting.</p>
                   <h3 className="service-anchor" id="baths">Bathrooms</h3>
                   <p>Whether it's a hardworking family bathroom or a relaxing primary suite, we build baths that are beautiful and made to last, with careful attention to waterproofing, ventilation, and the finishes you see every day.</p>

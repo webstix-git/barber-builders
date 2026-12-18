@@ -1,16 +1,17 @@
 import Link from 'next/link';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "AI Policy | Barber Builders",
-  description: "How Barber Builders approaches artificial intelligence, and our commitment to people-first service and craftsmanship.",
-};
+  description: "How Barber Builders approaches artificial intelligence, and our commitment to people-first service and craftsmanship in every project.",
+  path: '/ai-policy',
+  image: '/images/framing-walls.jpg',
+});
 
 export default function AiPolicyPage() {
   return (
     <>
-      <meta property="og:title" content="AI Policy | Barber Builders" />
-      <meta property="og:description" content="How Barber Builders approaches artificial intelligence, and our commitment to people-first service and craftsmanship." />
-      <meta property="og:image" content="images/framing-walls.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'AI Policy', path: '/ai-policy' }])} />
       <main id="main">
         <section className="page-hero page-hero--simple">
           <img src="/images/framing-walls.jpg" alt="" fetchPriority="high" />

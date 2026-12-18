@@ -1,17 +1,19 @@
 import Link from 'next/link';
 import ContactFormBehavior from '../../components/ContactFormBehavior';
+import { pageMetadata, breadcrumbJsonLd, JsonLd } from '../../lib/seo';
 
-export const metadata = {
-  title: "Contact Us | Start Your Project | Barber Builders",
-  description: "Contact Barber Builders in Eau Claire, WI. Call 715-828-7780 or send us a message to start planning your custom home, addition, or remodel.",
-};
+export const metadata = pageMetadata({
+  title: "Contact Us | Eau Claire Custom Home Builder | Barber Builders",
+  description: "Contact Barber Builders in Eau Claire, WI. Call 715-828-7780 or send a message to start planning your custom home, addition, or remodel.",
+  path: '/contact',
+  image: '/images/exterior-ranch-garage.jpg',
+  imageAlt: 'Custom ranch home with stone accents and a three-stall garage',
+});
 
 export default function ContactPage() {
   return (
     <>
-      <meta property="og:title" content="Contact Barber Builders" />
-      <meta property="og:description" content="Start planning your custom home, addition, or remodel in the Chippewa Valley." />
-      <meta property="og:image" content="images/exterior-ranch-garage.jpg" />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact Us', path: '/contact' }])} />
       <main id="main">
         <section className="page-hero page-hero--inner">
           <img src="/images/exterior-ranch-garage.jpg" alt="" fetchPriority="high" />

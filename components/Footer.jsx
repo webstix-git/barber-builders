@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-about">
             <Link className="logo" href="/" aria-label="Barber Builders home">{" "}
-              <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#baab5d" /><path d="M12 34 32 16l20 18" fill="none" stroke="#111111" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><path d="M19 31v17h26V31" fill="none" stroke="#111111" strokeWidth="4" strokeLinejoin="round" /><path d="M28 48V38h8v10" fill="none" stroke="#111111" strokeWidth="4" strokeLinejoin="round" /></svg>{" "}
+              <img className="logo-mark" src="/images/logo.png" alt="" width="401" height="470" loading="lazy" />{" "}
               <span className="logo-text"><span className="logo-name">Barber Builders</span><span className="logo-tag">Custom Homes</span></span>{" "}
             </Link>
             <p>Built with love in Eau Claire and the Chippewa Valley since 2014.</p>
@@ -25,6 +25,7 @@ export default function Footer() {
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/services">Services</Link></li>
               <li><Link href="/work">Our Work</Link></li>
+              <li><Link href="/testimonials">Testimonials</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
@@ -35,6 +36,8 @@ export default function Footer() {
               <li><Link href="/services#additions">Additions</Link></li>
               <li><Link href="/services#remodels">Remodels</Link></li>
               <li><Link href="/services#kitchens">Kitchens &amp; Baths</Link></li>
+              <li><Link href="/services#screen-porches">Screen Porches</Link></li>
+              <li><Link href="/services#decks">Decks</Link></li>
             </ul>
           </div>
           <div>
