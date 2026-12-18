@@ -40,7 +40,7 @@ export default function ContactPage() {
               <p>Fill out the form and we'll reach out to talk through your ideas, timeline, and next steps.</p>
               <p className="form-required">Fields marked with an asterisk (<span className="req">*</span>) are required.</p>
 
-              <form className="contact-form" action="mailto:barberbuilders@icloud.com?subject=Project%20inquiry%20from%20website" method="post" encType="text/plain">
+              <form className="contact-form" action="/api/contact" method="post">
                 <div className="form-alert" id="form-alert" role="alert" hidden></div>
                 <div className="form-grid">
                   <div className="form-field">
@@ -86,6 +86,7 @@ export default function ContactPage() {
                     <textarea id="message" name="Message" required></textarea>
                   </div>
                 </div>
+                <div className="form-turnstile" id="form-turnstile"></div>
                 <div className="form-foot">
                   <button className="btn btn--primary" type="submit">Request a Consultation</button>
                 </div>

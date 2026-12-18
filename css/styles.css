@@ -2032,6 +2032,16 @@ figure {
   color: var(--muted);
 }
 
+.form-turnstile:not(:empty) {
+  margin-top: 1.5rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.form-turnstile:not(:empty) + .form-foot {
+  margin-top: 1.25rem;
+}
+
 .form-foot {
   display: flex;
   justify-content: flex-start;

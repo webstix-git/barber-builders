@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-about">
             <Link className="logo" href="/" aria-label="Barber Builders home">{" "}
-              <img className="logo-mark" src="/images/logo.png" alt="" width="401" height="470" loading="lazy" />{" "}
+              <img className="logo-mark" src="/images/barber-builders-logo.png" alt="Barber Builders logo" width="401" height="470" loading="lazy" />{" "}
               <span className="logo-text"><span className="logo-name">Barber Builders</span><span className="logo-tag">Custom Homes</span></span>{" "}
             </Link>
             <p>Built with love in Eau Claire and the Chippewa Valley since 2014.</p>

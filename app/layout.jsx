@@ -18,6 +18,14 @@ export default function RootLayout({ children }) {
     // data-scroll-behavior lets Next.js turn off the stylesheet's smooth scrolling while it changes pages, so new pages open at the top instantly.
     <html lang="en" data-scroll-behavior="smooth">
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KD82K3KH"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
