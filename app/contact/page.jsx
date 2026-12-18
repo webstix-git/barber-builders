@@ -45,19 +45,19 @@ export default function ContactPage() {
                 <div className="form-grid">
                   <div className="form-field">
                     <label htmlFor="name">Name <span className="req">*</span></label>{" "}
-                    <input id="name" name="Name" type="text" autoComplete="name" required />
+                    <input id="name" name="name" type="text" autoComplete="name" required />
                   </div>
                   <div className="form-field">
                     <label htmlFor="email">Email <span className="req">*</span></label>{" "}
-                    <input id="email" name="Email" type="email" autoComplete="email" required />
+                    <input id="email" name="email" type="email" autoComplete="email" required />
                   </div>
                   <div className="form-field">
                     <label htmlFor="phone">Phone Number <span className="req">*</span></label>{" "}
-                    <input id="phone" name="Phone number" type="tel" autoComplete="tel" required />
+                    <input id="phone" name="phone" type="tel" autoComplete="tel" required />
                   </div>
                   <div className="form-field">
                     <label htmlFor="project">Project Type <span className="req">*</span></label>{" "}
-                    <select id="project" name="Project type" required>
+                    <select id="project" name="project" required>
                       <option value="">Select a project type</option>
                       <option>Custom Home</option>
                       <option>Addition</option>
@@ -72,7 +72,7 @@ export default function ContactPage() {
                   </div>
                   <div className="form-field form-field--full">
                     <label htmlFor="timeline">Ideal Timeline</label>{" "}
-                    <select id="timeline" name="Timeline">
+                    <select id="timeline" name="timeline">
                       <option value="">Select a timeline</option>
                       <option>As soon as possible</option>
                       <option>Within 3 months</option>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                   </div>
                   <div className="form-field form-field--full">
                     <label htmlFor="message">About Your Project <span className="req">*</span></label>{" "}
-                    <textarea id="message" name="Message" required></textarea>
+                    <textarea id="message" name="message" required></textarea>
                   </div>
                 </div>
                 <div className="form-turnstile" id="form-turnstile"></div>
